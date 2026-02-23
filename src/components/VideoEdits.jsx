@@ -39,6 +39,8 @@ export default function VideoEdits() {
               <motion.img
                 src={v.thumb}
                 alt={v.title}
+                loading="lazy"
+                decoding="async"
                 whileHover={{ scale: 1.08 }}
                 transition={{ duration: 0.4 }}
               />

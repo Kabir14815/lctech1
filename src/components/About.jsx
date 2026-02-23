@@ -59,7 +59,7 @@ export default function About() {
             transition={{ duration: 0.8, delay: 0.4 }}
             whileHover={{ scale: 1.02 }}
           >
-            <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=600&q=80" alt="Our team at work" />
+            <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=600&q=80" alt="Our team at work" loading="lazy" decoding="async" />
           </motion.div>
           {[
             { cls: 'about-card-1', label: 'Web & App', stat: '150+' },

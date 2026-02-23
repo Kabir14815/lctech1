@@ -53,7 +53,7 @@ export default function Projects() {
           whileTap={{ scale: 0.99 }}
         >
           <div className="featured-image">
-            <img src="https://images.unsplash.com/photo-1551434678-e076c223a692?w=800&q=80" alt="SchoolSync dashboard" />
+            <img src="https://images.unsplash.com/photo-1551434678-e076c223a692?w=800&q=80" alt="SchoolSync dashboard" loading="lazy" decoding="async" />
           </div>
           <div className="featured-dashboard">
             <div className="dashboard-stats">

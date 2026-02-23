@@ -84,11 +84,28 @@ export default function SEO() {
     inLanguage: 'en-IN',
   }
 
+  // AggregateRating from client testimonials (helps rich snippets / star ratings in search)
+  const aggregateRating = {
+    '@context': 'https://schema.org',
+    '@type': 'LocalBusiness',
+    '@id': `${baseUrl}/#localbusiness`,
+    name: 'LC Tech',
+    aggregateRating: {
+      '@type': 'AggregateRating',
+      ratingValue: '5',
+      bestRating: '5',
+      worstRating: '1',
+      ratingCount: '3',
+      reviewCount: '3',
+    },
+  }
+
   return (
     <>
       <script type="application/ld+json">{JSON.stringify(organization)}</script>
       <script type="application/ld+json">{JSON.stringify(localBusiness)}</script>
       <script type="application/ld+json">{JSON.stringify(website)}</script>
+      <script type="application/ld+json">{JSON.stringify(aggregateRating)}</script>
     </>
   )
 }
