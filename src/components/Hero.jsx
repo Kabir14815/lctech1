@@ -29,7 +29,7 @@ export default function Hero() {
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.3, duration: 0.6 }}
       >
-        <span className="badge-dot" />
+        <motion.span className="badge-dot" animate={{ scale: [1, 1.2, 1] }} transition={{ duration: 2, repeat: Infinity, repeatDelay: 3 }} />
         Web · App · Social · Video
       </motion.div>
       <motion.h1
@@ -57,8 +57,8 @@ export default function Hero() {
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 1, duration: 0.8 }}
       >
-        <a href="#contact" className="btn btn-primary">Start Your Project</a>
-        <a href="#projects" className="btn btn-ghost">View Our Work</a>
+        <motion.a href="#contact" className="btn btn-primary" whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.98 }}>Start Your Project</motion.a>
+        <motion.a href="#projects" className="btn btn-ghost" whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.98 }}>View Our Work</motion.a>
       </motion.div>
     </header>
   )

@@ -1,8 +1,8 @@
 :root {
-  /* LCTech dark theme - from lctech.co.in */
-  --bg: #1A1A1A;
-  --bg-elevated: #252525;
-  --bg-deep: #0F0F0F;
+  /* LCTech dark theme - matte black */
+  --bg: #0D0D0D;
+  --bg-elevated: #141414;
+  --bg-deep: #080808;
   --text: #FFFFFF;
   --text-dim: #F5F5F5;
   --text-muted: #D8D8D8;
@@ -49,21 +49,24 @@
 html { scroll-behavior: smooth; }
 body {
   font-family: var(--font-body);
-  background: var(--bg);
+  background: 
+    linear-gradient(180deg, #0D0D0D 0%, #0a0f18 30%, #0D0D0D 60%, #080c14 100%);
   color: var(--text);
   overflow-x: hidden;
   line-height: 1.6;
   position: relative;
 }
 
-/* Subtle gradient overlay - reduced for clearer colors */
+/* White and blue gradient overlay - lights up the page */
 body::before {
   content: '';
   position: fixed;
   inset: 0;
   background: 
-    radial-gradient(ellipse 70% 40% at 20% 10%, rgba(90, 143, 255, 0.06) 0%, transparent 50%),
-    radial-gradient(ellipse 50% 30% at 85% 80%, rgba(90, 143, 255, 0.04) 0%, transparent 50%);
+    radial-gradient(ellipse 80% 50% at 20% 0%, rgba(90, 143, 255, 0.15) 0%, rgba(155, 196, 255, 0.06) 40%, transparent 70%),
+    radial-gradient(ellipse 60% 40% at 80% 20%, rgba(123, 171, 255, 0.12) 0%, transparent 55%),
+    radial-gradient(ellipse 50% 60% at 50% 100%, rgba(255, 255, 255, 0.04) 0%, rgba(90, 143, 255, 0.06) 30%, transparent 70%),
+    radial-gradient(ellipse 100% 80% at 50% 50%, rgba(255, 255, 255, 0.02) 0%, transparent 50%);
   pointer-events: none;
   z-index: 0;
 }

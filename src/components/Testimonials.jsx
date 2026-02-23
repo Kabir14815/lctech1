@@ -62,15 +62,17 @@ export default function Testimonials() {
             Real stories from real clients. Their experiences inspire us to continue delivering the highest quality digital solutions.
           </p>
           <div className="testimonials-nav">
-            <button
+            <motion.button
               className="testimonial-arrow"
               onClick={prev}
               aria-label="Previous testimonial"
+              whileHover={{ scale: 1.1 }}
+              whileTap={{ scale: 0.95 }}
             >
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                 <polyline points="15 18 9 12 15 6"/>
               </svg>
-            </button>
+            </motion.button>
             <div className="testimonial-dots">
               {testimonials.map((_, i) => (
                 <button
@@ -81,15 +83,17 @@ export default function Testimonials() {
                 />
               ))}
             </div>
-            <button
+            <motion.button
               className="testimonial-arrow"
               onClick={next}
               aria-label="Next testimonial"
+              whileHover={{ scale: 1.1 }}
+              whileTap={{ scale: 0.95 }}
             >
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                 <polyline points="9 18 15 12 9 6"/>
               </svg>
-            </button>
+            </motion.button>
           </div>
         </div>
         <div className="testimonial-card-wrap">
@@ -97,10 +101,10 @@ export default function Testimonials() {
             <motion.article
               key={active}
               className="testimonial-card"
-              initial={{ opacity: 0, x: 20 }}
+              initial={{ opacity: 0, x: 30 }}
               animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: -20 }}
-              transition={{ duration: 0.3 }}
+              exit={{ opacity: 0, x: -30 }}
+              transition={{ type: 'spring', stiffness: 300, damping: 30 }}
             >
               <span className="testimonial-quote-icon" aria-hidden>"</span>
               <blockquote className="testimonial-quote">
@@ -108,7 +112,15 @@ export default function Testimonials() {
               </blockquote>
               <div className="testimonial-stars">
                 {[...Array(testimonials[active].stars)].map((_, i) => (
-                  <span key={i} className="star">★</span>
+                  <motion.span
+                    key={i}
+                    className="star"
+                    initial={{ opacity: 0, scale: 0 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    transition={{ delay: 0.1 + i * 0.05 }}
+                  >
+                    ★
+                  </motion.span>
                 ))}
               </div>
               <div className="testimonial-footer">

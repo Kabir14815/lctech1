@@ -52,21 +52,32 @@ export default function About() {
           animate={isInView ? { opacity: 1, x: 0 } : {}}
           transition={{ duration: 0.8, delay: 0.2 }}
         >
-          <div className="about-img-wrap">
+          <motion.div
+            className="about-img-wrap"
+            initial={{ opacity: 0, scale: 0.98 }}
+            animate={isInView ? { opacity: 1, scale: 1 } : {}}
+            transition={{ duration: 0.8, delay: 0.4 }}
+            whileHover={{ scale: 1.02 }}
+          >
             <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=600&q=80" alt="Our team at work" />
-          </div>
-          <div className="about-card about-card-1">
-            <span>Web & App</span>
-            <span className="card-stat">150+</span>
-          </div>
-          <div className="about-card about-card-2">
-            <span>Video Edits</span>
-            <span className="card-stat">500+</span>
-          </div>
-          <div className="about-card about-card-3">
-            <span>Social Campaigns</span>
-            <span className="card-stat">200+</span>
-          </div>
+          </motion.div>
+          {[
+            { cls: 'about-card-1', label: 'Web & App', stat: '150+' },
+            { cls: 'about-card-2', label: 'Video Edits', stat: '500+' },
+            { cls: 'about-card-3', label: 'Social Campaigns', stat: '200+' },
+          ].map((card, i) => (
+            <motion.div
+              key={card.cls}
+              className={`about-card ${card.cls}`}
+              initial={{ opacity: 0, y: 20 }}
+              animate={isInView ? { opacity: 1, y: 0 } : {}}
+              transition={{ delay: 0.5 + i * 0.1, duration: 0.6 }}
+              whileHover={{ y: -4, transition: { type: 'spring', stiffness: 400, damping: 25 } }}
+            >
+              <span>{card.label}</span>
+              <span className="card-stat">{card.stat}</span>
+            </motion.div>
+          ))}
         </motion.div>
       </div>
     </section>

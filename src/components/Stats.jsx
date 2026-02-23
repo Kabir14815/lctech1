@@ -31,9 +31,10 @@ export default function Stats() {
         <motion.div
           key={s.label}
           className="stat"
-          initial={{ opacity: 0, y: 30 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ delay: i * 0.15, duration: 0.7 }}
+          initial={{ opacity: 0, y: 30, scale: 0.9 }}
+          animate={isInView ? { opacity: 1, y: 0, scale: 1 } : {}}
+          transition={{ delay: i * 0.15, duration: 0.7, type: 'spring', stiffness: 100, damping: 15 }}
+          whileHover={{ scale: 1.05 }}
         >
           <span className="stat-num" data-value={s.value}>{s.value}</span>
           <span className="stat-suffix">{s.suffix}</span>

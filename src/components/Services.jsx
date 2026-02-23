@@ -75,17 +75,24 @@ export default function Services() {
             variants={cardVariants}
             initial="hidden"
             animate={isInView ? 'visible' : 'hidden'}
-            whileHover={{ y: -8, scale: 1.02 }}
+            whileHover={{ y: -8, scale: 1.02, transition: { type: 'spring', stiffness: 300, damping: 20 } }}
             transition={{ duration: 0.4 }}
           >
             <div className="card-glow" />
-            <div className="card-icon">{s.icon}</div>
+            <motion.div className="card-icon" whileHover={{ scale: 1.15, rotate: 5 }}>{s.icon}</motion.div>
             <h3>{s.title}</h3>
             <p>{s.desc}</p>
             {s.features && (
               <ul className="service-features">
                 {s.features.map((f, j) => (
-                  <li key={j}>{f}</li>
+                  <motion.li
+                    key={j}
+                    initial={{ opacity: 0, x: -10 }}
+                    animate={isInView ? { opacity: 1, x: 0 } : {}}
+                    transition={{ delay: 0.3 + i * 0.1 + j * 0.05 }}
+                  >
+                    {f}
+                  </motion.li>
                 ))}
               </ul>
             )}

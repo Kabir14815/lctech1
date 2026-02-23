@@ -55,13 +55,21 @@ export default function Contact() {
           <h3 className="contact-info-title">Contact Info</h3>
           <ul className="contact-info-list">
             {contactInfo.map((item, i) => (
-              <li key={i} className="contact-info-item">
+              <motion.li
+                key={i}
+                className="contact-info-item"
+                initial={{ opacity: 0, x: -20 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.1 }}
+                whileHover={{ x: 4 }}
+              >
                 <span className="contact-info-icon">{item.icon}</span>
                 <div>
                   <span className="contact-info-label">{item.label}</span>
                   <span className="contact-info-value">{item.value}</span>
                 </div>
-              </li>
+              </motion.li>
             ))}
           </ul>
         </div>
@@ -82,21 +90,29 @@ export default function Contact() {
             <div className="contact-form-field">
               <textarea placeholder="Write your message here..." rows={4} required />
             </div>
-            <button type="submit" className="contact-send-btn" disabled={submitted}>
+            <motion.button
+              type="submit"
+              className="contact-send-btn"
+              disabled={submitted}
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.98 }}
+            >
               {submitted ? 'Sent ✓' : 'Send'}
-            </button>
+            </motion.button>
           </form>
         </div>
       </motion.div>
       <div className="contact-map-wrap">
-        <a
+        <motion.a
           href="https://www.google.com/maps/place/Kharar,+Punjab"
           target="_blank"
           rel="noopener noreferrer"
           className="contact-map-link"
+          whileHover={{ x: 4 }}
+          whileTap={{ scale: 0.98 }}
         >
           Open in Google Maps →
-        </a>
+        </motion.a>
       </div>
     </section>
   )

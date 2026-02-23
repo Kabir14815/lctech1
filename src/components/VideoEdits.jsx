@@ -30,13 +30,18 @@ export default function VideoEdits() {
           <motion.div
             key={v.id}
             className="video-card"
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={isInView ? { opacity: 1, scale: 1 } : {}}
-            transition={{ delay: i * 0.1, duration: 0.6 }}
-            whileHover={{ scale: 1.03 }}
+            initial={{ opacity: 0, scale: 0.95, y: 20 }}
+            animate={isInView ? { opacity: 1, scale: 1, y: 0 } : {}}
+            transition={{ delay: i * 0.1, duration: 0.6, type: 'spring', stiffness: 100 }}
+            whileHover={{ scale: 1.03, y: -6, transition: { type: 'spring', stiffness: 300, damping: 20 } }}
           >
             <div className="video-thumb">
-              <img src={v.thumb} alt={v.title} />
+              <motion.img
+                src={v.thumb}
+                alt={v.title}
+                whileHover={{ scale: 1.08 }}
+                transition={{ duration: 0.4 }}
+              />
               <div className="video-play">
                 <svg viewBox="0 0 64 64" fill="currentColor"><path d="M24 16v32l24-16-24-16z"/></svg>
               </div>

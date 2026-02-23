@@ -61,7 +61,7 @@ export default function WhyUs() {
               transition: { type: 'spring', stiffness: 400, damping: 25 },
             }}
           >
-            <div className="whyus-icon">{f.icon}</div>
+            <motion.div className="whyus-icon" whileHover={{ scale: 1.1, rotate: 3 }}>{f.icon}</motion.div>
             <h3>{f.title}</h3>
             <p>{f.desc}</p>
           </motion.div>

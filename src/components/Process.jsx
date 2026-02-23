@@ -61,11 +61,17 @@ export default function Process() {
             >
               {step.num}
             </motion.div>
-            <div className="step-content">
-              <span className="step-icon">{step.icon}</span>
+            <motion.div
+              className="step-content"
+              initial={{ opacity: 0, x: 20 }}
+              animate={isInView ? { opacity: 1, x: 0 } : {}}
+              transition={{ delay: i * 0.15 + 0.2, duration: 0.5 }}
+              whileHover={{ x: 4 }}
+            >
+              <motion.span className="step-icon" whileHover={{ scale: 1.2 }}>{step.icon}</motion.span>
               <h3>{step.title}</h3>
               <p>{step.desc}</p>
-            </div>
+            </motion.div>
             {i < steps.length - 1 && (
               <div className="step-connector" aria-hidden />
             )}

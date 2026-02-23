@@ -50,6 +50,7 @@ export default function Projects() {
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.7 }}
           whileHover={{ y: -4 }}
+          whileTap={{ scale: 0.99 }}
         >
           <div className="featured-image">
             <img src="https://images.unsplash.com/photo-1551434678-e076c223a692?w=800&q=80" alt="SchoolSync dashboard" />
@@ -86,6 +87,7 @@ export default function Projects() {
               animate={isInView ? { opacity: 1, scale: 1 } : {}}
               transition={{ delay: 0.1 + i * 0.05, duration: 0.5 }}
               whileHover={{ scale: 1.03 }}
+              whileTap={{ scale: 0.98 }}
             >
               <span className="tile-overlay" />
               <span className="tile-abbr">{p.abbr}</span>
