@@ -1,0 +1,9 @@
+# LC Tech - robots.txt
+User-agent: *
+Allow: /
+
+# Sitemaps
+Sitemap: https://lctech.co.in/sitemap.xml
+
+# Crawl-delay is not a standard directive; most crawlers ignore it.
+# Use only if you have a specific need and your host supports it.

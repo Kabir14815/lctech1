@@ -1,0 +1,74 @@
+:root {
+  /* LCTech dark theme - from lctech.co.in */
+  --bg: #1A1A1A;
+  --bg-elevated: #252525;
+  --bg-deep: #0F0F0F;
+  --text: #FFFFFF;
+  --text-dim: #F5F5F5;
+  --text-muted: #D8D8D8;
+  --accent: #5A8FFF;
+  --accent-dim: rgba(90, 143, 255, 0.9);
+  --accent-glow: rgba(90, 143, 255, 0.35);
+  --accent-glow-dim: rgba(90, 143, 255, 0.15);
+  --border: rgba(90, 143, 255, 0.45);
+  --border-dim: rgba(255, 255, 255, 0.25);
+  --green: #33CC66;
+  --font-head: 'Playfair Display', Georgia, serif;
+  --font-body: 'Lora', Georgia, serif;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --diamond-gradient: linear-gradient(135deg, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0.08) 25%, transparent 50%, rgba(255,255,255,0.12) 75%, rgba(255,255,255,0.18) 100%);
+  --diamond-gradient-h: linear-gradient(110deg, transparent 0%, transparent 40%, rgba(255,255,255,0.35) 50%, transparent 60%, transparent 100%);
+  --iridescent: linear-gradient(135deg, #5A8FFF 0%, #7BABFF 25%, #9BC4FF 50%, #7BABFF 75%, #5A8FFF 100%);
+}
+
+/* Respect reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
+
+/* Diamond shine animations */
+@keyframes diamondShine {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+@keyframes diamondPulse {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+@keyframes shimmer {
+  0% { transform: translateX(-100%) skewX(-15deg); }
+  100% { transform: translateX(200%) skewX(-15deg); }
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:focus { outline: none; }
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+  line-height: 1.6;
+  position: relative;
+}
+
+/* Subtle gradient overlay - reduced for clearer colors */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: 
+    radial-gradient(ellipse 70% 40% at 20% 10%, rgba(90, 143, 255, 0.06) 0%, transparent 50%),
+    radial-gradient(ellipse 50% 30% at 85% 80%, rgba(90, 143, 255, 0.04) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+body > #root {
+  position: relative;
+  z-index: 1;
+}
